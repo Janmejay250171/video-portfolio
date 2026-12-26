@@ -15,7 +15,7 @@ const VIDEOS = [
     aspect: "portrait",
     poster: "./assets/posters/04_travel_moto.jpg",
     src: "./assets/videos/04_travel_moto.mp4",
-    desc: "Flagship V2 cut: editorial opener, live altitude/GPS telemetry HUD, Real-ESRGAN upscaling, depth masking & Polaroid PiP transitions.",
+    desc: "Telemetry HUD, Real-ESRGAN upscaling & depth-masked transitions.",
     summary:
       "Latest Master V2 edit from raw action-cam highway footage — combines a cinematic editorial opener, live altitude & GPS coordinate telemetry HUD, Depth Anything V2 text-behind-mountain masking ('HIGHER'), Polaroid PiP reveals, Real-ESRGAN upscaling, and sound design.",
     specs: ["Master V2 Cut", "Real-ESRGAN 4×", "Depth Masking", "GPS + Alt HUD"],
@@ -32,7 +32,7 @@ const VIDEOS = [
     aspect: "portrait",
     poster: "./assets/posters/01_motion_data.jpg",
     src: "./assets/videos/01_motion_data.mp4",
-    desc: "Animated GPS route drawing with live distance, elevation & activity counters synced cleanly to beat.",
+    desc: "Animated GPS route & live counters synced to beat.",
     summary:
       "Built for endurance athletes, coaches, finance creators, and founders who want raw data turned into a high-retention visual story. Zero stock templates — every counter, path reveal, and milestone card is rendered programmatically.",
     specs: ["1080×1920 Master", "30 fps", "Custom Data Viz", "Anonymized Sample"],
@@ -49,7 +49,7 @@ const VIDEOS = [
     aspect: "portrait",
     poster: "./assets/posters/02_hype_glow.jpg",
     src: "./assets/videos/02_hype_glow.mp4",
-    desc: "Subject cutout masking, RGB chromatic rim glow, embers, speed ramps & bold music-card HUD.",
+    desc: "Cutout masking, RGB rim glow & beat speed ramps.",
     summary:
       "High-energy pacing tailored for fitness creators, boxing/MMA pages, automotive mods, and sports academies. Combines clean rotoscoped cutouts, RGB chromatic separation, ambient ember layers, custom music HUDs, and hard beat-drop cuts.",
     specs: ["1080×1920 Master", "RGB Rim Glow", "Beat Speed Ramps", "Anonymized Sample"],
@@ -66,7 +66,7 @@ const VIDEOS = [
     aspect: "portrait",
     poster: "./assets/posters/03_moody_editorial.jpg",
     src: "./assets/videos/03_moody_editorial.mp4",
-    desc: "Film-inspired desaturated LUT grade, clean serif word reveals & seamless atmospheric loop.",
+    desc: "Film LUT grade, serif reveals & seamless loop.",
     summary:
       "Restrained visual storytelling designed for aesthetic fitness, fashion, singers, poets, cafes, and luxury interiors. Lets raw lighting breathe while elevating emotion with selective contrast curves and delicate editorial typography.",
     specs: ["1080×1920 Master", "16s Loop", "Film LUT Grade", "Anonymized Sample"],
@@ -87,7 +87,7 @@ const VIDEOS = [
     proofImg: "./assets/proofs/ig_4seniors_ss.jpg",
     proofCaption: "Live Instagram Reels screenshot (Dec 27, 2026): 46.7K organic views on @capt.on.the.rocks.",
     src: "./assets/videos/05_story_4seniors.mp4",
-    desc: "Top performer across 479 followers. Built with 30/40/30 mixed media, dead-silence twist & loop hit.",
+    desc: "Top reel from 479 followers. Mixed media & loop ending.",
     summary:
       "Highest-performing organic reel on @capt.on.the.rocks (46.7K on Instagram Reels + 4.5K on YouTube Shorts). Structured with a mute-first visual hook in frame 1, rapid visual escalation, a dead-silence drop right before the twist, and a hard loop cut.",
     specs: ["46.7K IG Views", "4.5K YT Shorts", "68s Runtime", "-14 LUFS Audio"],
@@ -106,7 +106,7 @@ const VIDEOS = [
     proofImg: "./assets/proofs/ig_sergeant_ss.jpg",
     proofCaption: "Live Instagram Reels screenshot (Dec 27, 2026): 40.9K organic views on @capt.on.the.rocks (+ 30K on YT Shorts).",
     src: "./assets/videos/06_story_sergeant.mp4",
-    desc: "Cross-platform hit (70.9K combined views) using visual physics punchlines & fast safe-zone captions.",
+    desc: "70.9K combined views with visual physics punchlines.",
     summary:
       "Pulled 40.9K organic views on Instagram Reels and 30K views on YouTube Shorts (70.9K combined) thanks to sharp contrast humor, quick visual diagram gags, and word-synced bold Impact captions placed inside universal safe zones.",
     specs: ["40.9K IG Views", "30K YT Shorts", "82s Runtime", "Loop Ending"],
@@ -125,7 +125,7 @@ const VIDEOS = [
     proofImg: "./assets/proofs/ig_part1_ss.jpg",
     proofCaption: "Live Instagram Reels screenshot (Dec 27, 2026): 19.7K organic views on @capt.on.the.rocks.",
     src: "./assets/videos/07_story_part1.mp4",
-    desc: "Series opener using illustrated storytelling, open-loop cliffhanger & 4:5 grid-safe cover design.",
+    desc: "Series opener with illustrated arc & cliffhanger.",
     summary:
       "Part 1 of a 3-part narrative arc engineered to convert casual viewers into binge watchers and followers using cohesive art direction, open curiosity loops, and crisp cliffhanger pacing.",
     specs: ["19.7K IG Views", "71s Runtime", "Series Opener", "4:5 Safe Cover"],
@@ -144,7 +144,7 @@ const VIDEOS = [
     proofImg: "./assets/proofs/ig_part2_ss.jpg",
     proofCaption: "Live Instagram Reels screenshot (Dec 27, 2026): 28.6K organic views on @capt.on.the.rocks (+45% vs Part 1).",
     src: "./assets/videos/08_story_part2.mp4",
-    desc: "Outperformed Part 1 by 45% (28.6K vs 19.7K) with tight dialogue pacing & expressive character beats.",
+    desc: "+45% vs Part 1 through tight dialogue pacing.",
     summary:
       "Part 2 surged past Part 1 by 45% on cold organic discovery — proving the series bridge, consistent character sheet, tightened voiceover pacing, and dramatic SFX accents kept viewers sharing and rewatching.",
     specs: ["28.6K IG Views", "73s Runtime", "+45% vs Part 1", "Voice Mastered"],
@@ -161,7 +161,7 @@ const VIDEOS = [
     aspect: "portrait",
     poster: "./assets/posters/09_story_part3.jpg",
     src: "./assets/videos/09_story_part3.mp4",
-    desc: "Upcoming finale cut tying together earlier visual easter eggs, comedic sound hits & YouTube bridge.",
+    desc: "Upcoming finale cut linking to the 9:07 YouTube story.",
     summary:
       "Completed edit ready to drop next — closes the 3-part arc with strong payoff pacing, callback visual props, comedic beat drops, and a tight end-card bridging vertical viewers straight to the full 9-minute YouTube documentary.",
     specs: ["Ready to Drop", "78s Runtime", "Full Sound Design", "YT Funnel"],
@@ -182,7 +182,7 @@ const VIDEOS = [
     proofImg: "./assets/proofs/yt_longform_ss.jpg",
     proofCaption: "Live YouTube channel screenshot (Dec 27, 2026): 239 subscribers, 2,348 views on 9:07 video posted Dec 25.",
     src: "./assets/videos/10_yt_longform_preview.mp4",
-    desc: "2.3K organic views in 1 day on a brand-new channel (239 subs). Full 9m 07s horizontal edit combining illustrated scenes, animated dossiers, music beds, narration mastering, and custom thumbnail.",
+    desc: "2.3K+ views in 24h on a new channel. Full 9m 07s edit, sound design & custom thumbnail.",
     summary:
       "Live on YouTube (@capt.on.the.rockss) — earned 2.3K views in ~24 hours on a 3-day-old channel. Shows how short-form pacing scales into 8–15 minute YouTube storytelling with custom 16:9 visual staging, sound design, music ducking, and high-CTR thumbnail packaging.",
     specs: ["2.3K Views (Day 1)", "Full Cut: 9m 07s", "Web Preview: 65s", "Custom Thumbnail"],
@@ -567,7 +567,7 @@ async function hydrateLiveStats() {
     if (pfTitle) pfTitle.innerHTML = `0 &rarr; ${fmtCompact(totalViews)}+ organic views in ${igDays} days. Zero ads.`;
     const pfText = document.querySelector(".proof-feature-text");
     if (pfText) {
-      pfText.innerHTML = `<strong>Instagram</strong> launched Dec 15, 2026: <strong>0 &rarr; ${igFol} followers</strong> and <strong>~${fmtCompact(igViews)} views</strong> across ${igPosts} Reels (<strong>${fmtCompact(igAvg)} avg/reel</strong>, <strong>${totalMult}&times;</strong> total views vs. followers). <strong>YouTube</strong> launched Dec 24, 2026: <strong>0 &rarr; ${ytSubs} subscribers</strong> and <strong>${ytViews.toLocaleString("en-IN")} views</strong> in just <strong>${ytDays} days</strong> — including a <strong>${fmtCompact(ytSerg)} Short</strong> (<strong>${shortMult}&times; subs</strong>) and <strong>${ytLong.toLocaleString("en-IN")} views</strong> on the 9:07 documentary.`;
+      pfText.innerHTML = `<strong>Instagram (${igDays} days):</strong> 0 &rarr; ${igFol} followers, ~${fmtCompact(igViews)} views (${fmtCompact(igAvg)} avg/reel). <strong>YouTube (${ytDays} days):</strong> 0 &rarr; ${ytSubs} subs, ${ytViews.toLocaleString("en-IN")} channel views.`;
     }
     const mini = document.querySelectorAll(".proof-mini-stats strong");
     if (mini.length >= 6) {

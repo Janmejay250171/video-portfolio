@@ -80,30 +80,31 @@ code {
   border-radius: 5px;
 }
 
-/* Static 2.5% paper grain texture */
+/* Tactile studio paper grain texture (warm analog feel without mud) */
 .paper-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.044;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
 
-/* Soft daylight wash at top */
+/* Rich luminous daylight gradient wash behind hero */
 .light-wash {
   pointer-events: none;
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 760px;
+  height: 820px;
   z-index: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 18% 12%, rgba(249, 115, 82, 0.14), transparent 65%),
-    radial-gradient(ellipse 55% 50% at 82% 8%, rgba(49, 95, 234, 0.14), transparent 65%),
-    radial-gradient(ellipse 45% 45% at 55% 28%, rgba(124, 58, 237, 0.09), transparent 70%);
+    radial-gradient(ellipse 62% 52% at 14% 10%, rgba(232, 93, 63, 0.17), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 86% 6%, rgba(49, 95, 234, 0.16), transparent 62%),
+    radial-gradient(ellipse 46% 44% at 54% 30%, rgba(245, 158, 11, 0.10), transparent 68%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.55) 0%, transparent 100%);
 }
 
 /* Three-layer colored ambient shadow matching main portfolio */
@@ -576,13 +577,34 @@ code {
 
 /* ================= WORLDS ================= */
 .world {
-  padding: clamp(56px, 7vw, 88px) 0;
+  position: relative;
+  padding: clamp(54px, 6.5vw, 84px) 0;
   border-top: 1px solid var(--hairline);
 }
-.world-apricot { background: var(--apricot-bg); }
-.world-emerald { background: var(--emerald-bg); }
-.world-cobalt { background: var(--cobalt-bg); }
-.world-violet { background: var(--violet-bg); }
+.world-apricot {
+  background:
+    radial-gradient(ellipse 58% 46% at 12% 18%, rgba(232, 93, 63, 0.11), transparent 70%),
+    radial-gradient(ellipse 48% 40% at 88% 82%, rgba(245, 158, 11, 0.10), transparent 72%),
+    var(--apricot-bg);
+}
+.world-emerald {
+  background:
+    radial-gradient(ellipse 55% 44% at 84% 16%, rgba(13, 148, 136, 0.12), transparent 70%),
+    radial-gradient(ellipse 46% 40% at 14% 85%, rgba(6, 182, 212, 0.08), transparent 72%),
+    var(--emerald-bg);
+}
+.world-cobalt {
+  background:
+    radial-gradient(ellipse 58% 46% at 16% 18%, rgba(49, 95, 234, 0.12), transparent 70%),
+    radial-gradient(ellipse 48% 42% at 85% 84%, rgba(99, 102, 241, 0.09), transparent 72%),
+    var(--cobalt-bg);
+}
+.world-violet {
+  background:
+    radial-gradient(ellipse 56% 44% at 82% 16%, rgba(124, 58, 237, 0.11), transparent 70%),
+    radial-gradient(ellipse 46% 42% at 16% 85%, rgba(232, 93, 63, 0.06), transparent 72%),
+    var(--violet-bg);
+}
 
 .world.is-filtered-out { display: none; }
 
@@ -1560,28 +1582,44 @@ code {
   }
 }
 
+/* Responsive refinements */
 @media (max-width: 640px) {
+  .floating-nav {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .nav-monogram { font-size: 18px; padding: 4px 6px; }
+  .nav-links a { font-size: 12px; padding: 5px 7px; }
+  .nav-cta { font-size: 11.5px; padding: 5px 10px; }
   .nav-links a[data-nav="long-form"],
   .nav-links a[data-nav="contact"],
   .nav-pill-link {
     display: none;
   }
+  .hero { padding-top: 96px; padding-bottom: 32px; }
+  .hero-spotlight { margin: 0 auto; max-width: 300px; }
+  .tech-ticker { justify-content: flex-start; gap: 6px 12px; font-size: 11px; padding: 12px 14px; }
+  .proof-cell { padding: 16px 14px; }
+  .proof-num { font-size: 2.15rem; }
   .reel-grid-5,
   .reel-grid-4,
   .craft-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
-  .proof-mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-mini-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reel-body { padding: 11px 12px 13px; }
   .reel-title { font-size: 13.5px; }
   .reel-desc { display: none; }
   .calc-top { flex-direction: column; align-items: stretch; }
   .segmented { width: 100%; }
   .seg-btn { flex: 1; padding: 8px 8px; font-size: 12px; }
+  .calc-actions { width: 100%; }
+  .calc-actions .btn { flex: 1; }
 }
 
 @media (max-width: 420px) {
+  .proof-mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .reel-grid-5,
   .reel-grid-4,
   .craft-grid {

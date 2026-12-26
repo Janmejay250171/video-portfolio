@@ -1,4 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#15130F"/>
-  <polygon points="24,18 46,32 24,46" fill="#F8F5EE"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B16"/>
+      <stop offset="100%" stop-color="#12100C"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8CE6E"/>
+      <stop offset="100%" stop-color="#E85D3F"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle studio slate -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#3B352A" stroke-width="1.5"/>
+  <!-- Top film clapper stripe -->
+  <path d="M12 18 L52 18" stroke="#F8F5EE" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+  <rect x="13" y="10" width="7" height="4" rx="1.5" fill="url(#gold)"/>
+  <rect x="24" y="10" width="7" height="4" rx="1.5" fill="#F8F5EE" fill-opacity="0.72"/>
+  <rect x="35" y="10" width="7" height="4" rx="1.5" fill="url(#gold)"/>
+  <rect x="46" y="10" width="5" height="4" rx="1.5" fill="#F8F5EE" fill-opacity="0.5"/>
+  <!-- Stylized rounded play aperture -->
+  <path d="M25 25.5 C25 23.6 27.1 22.5 28.7 23.5 L45.3 33.9 C46.8 34.8 46.8 37.0 45.3 38.0 L28.7 48.4 C27.1 49.4 25 48.2 25 46.4 Z" fill="#F8F5EE"/>
+  <!-- Subtle warm coral record/focus dot -->
+  <circle cx="17" cy="48" r="3.4" fill="#E85D3F"/>
 </svg>
