@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="paperV" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDF8"/>
-      <stop offset="100%" stop-color="#EFE9DC"/>
-    </linearGradient>
-    <linearGradient id="playGradV" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1A1814"/>
-      <stop offset="100%" stop-color="#2D2922"/>
+    <linearGradient id="coralBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F26A4B"/>
+      <stop offset="100%" stop-color="#C93B22"/>
     </linearGradient>
   </defs>
-  <!-- Crisp warm paper tile matching main portfolio icon -->
-  <rect x="3" y="3" width="122" height="122" rx="28" fill="url(#paperV)" stroke="#1A1814" stroke-width="5.5"/>
-  <!-- Subtle inner coral hairline frame -->
-  <rect x="13" y="13" width="102" height="102" rx="19" fill="none" stroke="#E85D3F" stroke-width="2.5" opacity="0.34"/>
-  <!-- Subtle film-clapper accent ticks along top -->
-  <rect x="29" y="22" width="18" height="7" rx="3.5" fill="#1A1814" opacity="0.16"/>
-  <rect x="55" y="22" width="18" height="7" rx="3.5" fill="#E85D3F" opacity="0.88"/>
-  <rect x="81" y="22" width="18" height="7" rx="3.5" fill="#1A1814" opacity="0.16"/>
-  <!-- Bold sculpted play mark -->
-  <path d="M40 42.5 C40 37.8 45.2 34.9 49.2 37.3 L88.6 60.8 C92.5 63.2 92.5 68.8 88.6 71.2 L49.2 94.7 C45.2 97.1 40 94.2 40 89.5 Z" fill="url(#playGradV)"/>
-  <!-- Cobalt studio slash & coral REC seal dot (mirrors main portfolio) -->
-  <path d="M84 35 L98 22" stroke="#315FEA" stroke-width="6.5" stroke-linecap="round"/>
-  <circle cx="95" cy="93" r="9" fill="#E85D3F"/>
+  <!-- High-visibility coral-red squircle with crisp dark ink rim (instantly pops at 16x16!) -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#coralBg)" stroke="#15130F" stroke-width="5"/>
+  <!-- Film sprocket notches top & bottom for unique video identity -->
+  <rect x="26" y="16" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <rect x="57" y="16" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <rect x="88" y="16" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <rect x="26" y="104" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <rect x="57" y="104" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <rect x="88" y="104" width="14" height="8" rx="3" fill="#FFFDF8" opacity="0.38"/>
+  <!-- Crisp centered cream play emblem -->
+  <path d="M47 40.5 C47 36.2 51.8 33.6 55.4 35.9 L89.5 57.6 C92.9 59.8 92.9 64.8 89.5 67.0 L55.4 88.7 C51.8 91.0 47 88.4 47 84.1 Z" fill="#FFFDF8"/>
+  <!-- Tiny warm gold corner lens glint -->
+  <circle cx="96" cy="38" r="6" fill="#F8CE6E"/>
 </svg>

@@ -4,23 +4,23 @@
    ========================================================= */
 
 const VIDEOS = [
-  // ---- 01: COMMERCIAL & CREATOR EDITS (V2 Travel First, Anonymized) ----
+  // ---- 01: COMMERCIAL & CREATOR EDITS (360° Travel First, Anonymized) ----
   {
     id: "travel-moto",
     group: "commercial",
-    category: "Flagship · Travel & Moto V2",
-    title: "Manali → Spiti Road-Trip (Master V2)",
-    badge: "Master V2 · 9:16",
+    category: "Flagship · 360° Travel & Moto",
+    title: "Manali → Spiti Road-Trip Reel",
+    badge: "360° Reframe · 9:16",
     metric: "HUD + Depth",
     aspect: "portrait",
     poster: "./assets/posters/04_travel_moto.jpg",
     src: "./assets/videos/04_travel_moto.mp4",
-    desc: "Telemetry HUD, Real-ESRGAN upscaling & depth-masked transitions.",
+    desc: "Dual-fisheye 360° reframed to 9:16 with depth masking & telemetry HUD.",
     summary:
-      "Latest Master V2 edit from raw action-cam highway footage — combines a cinematic editorial opener, live altitude & GPS coordinate telemetry HUD, Depth Anything V2 text-behind-mountain masking ('HIGHER'), Polaroid PiP reveals, Real-ESRGAN upscaling, and sound design.",
-    specs: ["Master V2 Cut", "Real-ESRGAN 4×", "Depth Masking", "GPS + Alt HUD"],
-    tags: ["Master V2", "Depth Mask", "HUD"],
-    tech: "Real-ESRGAN Upscaling · Depth Anything V2 Masking · Custom Telemetry HUD · SFX · Branded outro trimmed for client privacy",
+      "Reframed raw dual-fisheye 360° action-cam previews into clean flat 9:16 shots with smooth camera moves, live altitude & GPS telemetry HUD, depth-masked text behind peaks, Real-ESRGAN upscaling, and layered SFX.",
+    specs: ["360° Reframing", "Real-ESRGAN 4×", "Depth Masking", "GPS + Alt HUD"],
+    tags: ["360° Reframe", "Depth Mask", "HUD"],
+    tech: "Dual-Fisheye 360° Reframing · Real-ESRGAN Upscaling · Depth Anything V2 · Custom HUD & SFX",
   },
   {
     id: "motion-data",
