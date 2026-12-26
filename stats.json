@@ -1,0 +1,33 @@
+{
+  "updatedAt": "2026-12-27T00:55:00+05:30",
+  "updatedLabel": "Dec 27, 2026",
+  "source": "Verified live Instagram & YouTube capture",
+  "ig": {
+    "handle": "@capt.on.the.rocks",
+    "startedDate": "2026-12-15",
+    "followers": 479,
+    "posts": 6,
+    "reels": {
+      "4seniors": 46700,
+      "sergeant": 40900,
+      "part2": 28600,
+      "part1": 19700,
+      "biggestsin": 7765,
+      "dastan": 5430
+    }
+  },
+  "yt": {
+    "handle": "@capt.on.the.rockss",
+    "channelId": "UC6cNTHRH5wwA-A5X3Krz23g",
+    "startedDate": "2026-12-24",
+    "subscribers": 239,
+    "channelViews": 33723,
+    "videoCount": 4,
+    "videos": {
+      "longform": { "id": "XIgjrTGL8TY", "views": 2348 },
+      "sergeant": { "id": "0da6mRc1hgo", "views": 30000 },
+      "4seniors": { "id": "m_coYFw_2Gk", "views": 4500 },
+      "biggestsin": { "id": "qyrCKrbGrEA", "views": 203 }
+    }
+  }
+}

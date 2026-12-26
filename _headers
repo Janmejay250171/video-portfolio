@@ -1,0 +1,6 @@
+/assets/videos/*
+  Cache-Control: public, max-age=604800, immutable
+  Accept-Ranges: bytes
+
+/assets/posters/*
+  Cache-Control: public, max-age=604800, immutable
