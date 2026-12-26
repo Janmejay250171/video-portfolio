@@ -8,13 +8,13 @@ Standalone Light-Studio video portfolio (`index.html` + `styles.css` + `app.js` 
 3. **YouTube Long-Form & Craft Pipeline** — `16:9` preview excerpt + 6-step workflow breakdown.
 4. **Transparent Packages & Rates** — Interactive calculator (`10 / 15 / 20` videos, Standard vs. Mixed 40% Premium, Social Media Handling add-on `+₹2,500/mo`, YouTube long-form `₹2,000–₹3,000`, `50% upfront / 50% on delivery`).
 
-## Automatic Daily Live Stats Sync (`09:00 IST`)
+## Automatic Daily Live Stats Sync (`1:00 PM IST`)
 All displayed follower/view metrics automatically hydrate from **`stats.json`**.
 
 1. **YouTube (100% Cloud Automatic via official YouTube Data API v3):**
    - Push this folder to GitHub → **Settings → Secrets and variables → Actions → New repository secret**:
      - `YOUTUBE_API_KEY`: free YouTube Data API v3 key from Google Cloud Console.
-   - `.github/workflows/update-stats.yml` runs daily at **`09:00 IST` (`03:30 UTC`)**, updates `stats.json` only when counts change, and pushes → Cloudflare Pages auto-redeploys.
+   - `.github/workflows/update-stats.yml` runs daily at **`1:00 PM IST` (`07:30 UTC`)**, updates `stats.json` only when counts change, and pushes → Cloudflare Pages auto-redeploys.
 2. **Instagram (Optional Official Cloud Sync):**
    - Requires a Business/Creator IG account linked to a Meta app. Add `IG_ACCESS_TOKEN` and `IG_USER_ID` as GitHub Secrets — the same daily workflow picks them up automatically.
 3. **Without any API keys:** The workflow exits cleanly with zero errors, and you can manually edit `stats.json` (or refresh proof screenshots) anytime.
