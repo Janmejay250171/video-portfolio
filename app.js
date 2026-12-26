@@ -14,7 +14,7 @@ const VIDEOS = [
     metric: "HUD + Depth",
     aspect: "portrait",
     poster: "./assets/posters/04_travel_moto.jpg",
-    src: "./assets/videos/04_travel_moto.mp4",
+    src: "./assets/videos/04_travel_moto.mp4?v=v1",
     desc: "Dual-fisheye 360° reframed to 9:16 with depth masking & telemetry HUD.",
     summary:
       "Reframed raw dual-fisheye 360° action-cam previews into clean flat 9:16 shots with smooth camera moves, live altitude & GPS telemetry HUD, depth-masked text behind peaks, Real-ESRGAN upscaling, and layered SFX.",
