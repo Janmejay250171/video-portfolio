@@ -14,7 +14,7 @@ const VIDEOS = [
     metric: "HUD + Depth",
     aspect: "portrait",
     poster: "./assets/posters/04_travel_moto.jpg",
-    src: "./assets/videos/04_travel_moto.mp4?v=v1full",
+    src: "./assets/videos/04_travel_moto.mp4?v=v2opt",
     desc: "Dual-fisheye 360° reframed to 9:16 with depth masking & telemetry HUD.",
     summary:
       "Reframed raw dual-fisheye 360° action-cam previews into clean flat 9:16 shots with smooth camera moves, live altitude & GPS telemetry HUD, depth-masked text behind peaks, Real-ESRGAN upscaling, and layered SFX.",
@@ -65,7 +65,7 @@ const VIDEOS = [
     metric: "Editorial Grade",
     aspect: "portrait",
     poster: "./assets/posters/03_moody_editorial.jpg",
-    src: "./assets/videos/03_moody_editorial.mp4",
+    src: "./assets/videos/03_moody_editorial.mp4?v=v2opt",
     desc: "Film LUT grade, serif reveals & seamless loop.",
     summary:
       "Restrained visual storytelling designed for aesthetic fitness, fashion, singers, poets, cafes, and luxury interiors. Lets raw lighting breathe while elevating emotion with selective contrast curves and delicate editorial typography.",
@@ -287,6 +287,7 @@ filterPills.forEach((pill) => {
 // ================= VIDEO SCREENING MODAL =================
 const videoModal = document.getElementById("video-modal");
 const modalVideo = document.getElementById("modal-video");
+const modalLoader = document.getElementById("modal-loader");
 const modalMediaWrap = document.getElementById("modal-media-wrap");
 const modalTag = document.getElementById("modal-tag");
 const modalTitle = document.getElementById("modal-title");
@@ -299,6 +300,40 @@ const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 
 let currentIdx = 0;
+const prefetchedVideos = new Set();
+
+function setModalLoading(isLoading) {
+  if (modalLoader) modalLoader.hidden = !isLoading;
+}
+
+function prefetchVideoById(id) {
+  if (!id || prefetchedVideos.has(id)) return;
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+  const v = VIDEOS.find((item) => item.id === id);
+  if (!v || !v.src) return;
+  prefetchedVideos.add(id);
+  fetch(v.src, { mode: "same-origin", credentials: "same-origin" }).catch(() => {
+    prefetchedVideos.delete(id);
+  });
+}
+
+if (modalVideo) {
+  modalVideo.addEventListener("loadstart", () => setModalLoading(true));
+  modalVideo.addEventListener("waiting", () => setModalLoading(true));
+  modalVideo.addEventListener("loadeddata", () => setModalLoading(false));
+  modalVideo.addEventListener("canplay", () => setModalLoading(false));
+  modalVideo.addEventListener("playing", () => setModalLoading(false));
+  modalVideo.addEventListener("error", () => setModalLoading(false));
+}
+
+function warmFromEvent(e) {
+  const trigger = e.target.closest("[data-open-video]");
+  if (trigger) prefetchVideoById(trigger.dataset.openVideo);
+}
+document.addEventListener("pointerenter", warmFromEvent, true);
+document.addEventListener("focusin", warmFromEvent, true);
+document.addEventListener("touchstart", warmFromEvent, { capture: true, passive: true });
 
 function openVideoById(id) {
   const idx = VIDEOS.findIndex((v) => v.id === id);
@@ -313,13 +348,17 @@ function openVideoById(id) {
   modalSpecs.innerHTML = v.specs.map((s) => `<span>${s}</span>`).join("");
   modalTech.textContent = `Pipeline: ${v.tech}`;
 
+  setModalLoading(true);
   modalVideo.poster = v.poster;
+  modalVideo.preload = "auto";
   modalVideo.src = v.src;
   videoModal.hidden = false;
   document.body.style.overflow = "hidden";
   modalVideo.play().catch(() => {
     // autoplay may be blocked if user preference denies sound; native controls remain ready
   });
+  // Warm adjacent reel lightly after opening so next/prev feels instant
+  prefetchVideoById(VIDEOS[(idx + 1) % VIDEOS.length].id);
 }
 
 function closeModals() {
@@ -327,6 +366,7 @@ function closeModals() {
     modalVideo.pause();
     modalVideo.removeAttribute("src");
     modalVideo.load();
+    setModalLoading(false);
     videoModal.hidden = true;
   }
   if (!imageModal.hidden) {
