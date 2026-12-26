@@ -3,6 +3,13 @@
    Interactive gallery, modal screening room & rate calculator
    ========================================================= */
 
+const VIDEO_CDN_BASE = "https://cdn.jsdelivr.net/gh/Janmejay250171/video-portfolio@9a1c8e2";
+
+function cdnVideo(localPath) {
+  const clean = localPath.replace(/^\.\//, "").split("?")[0];
+  return `${VIDEO_CDN_BASE}/${clean}`;
+}
+
 const VIDEOS = [
   // ---- 01: COMMERCIAL & CREATOR EDITS (360° Travel First, Anonymized) ----
   {
@@ -300,22 +307,10 @@ const lightboxImg = document.getElementById("lightbox-img");
 const lightboxCaption = document.getElementById("lightbox-caption");
 
 let currentIdx = 0;
-const prefetchedVideos = new Set();
+let activeFallbackUsed = false;
 
 function setModalLoading(isLoading) {
   if (modalLoader) modalLoader.hidden = !isLoading;
-}
-
-function prefetchVideoById(id) {
-  if (!id || prefetchedVideos.has(id)) return;
-  const conn = navigator.connection;
-  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
-  const v = VIDEOS.find((item) => item.id === id);
-  if (!v || !v.src) return;
-  prefetchedVideos.add(id);
-  fetch(v.src, { mode: "same-origin", credentials: "same-origin" }).catch(() => {
-    prefetchedVideos.delete(id);
-  });
 }
 
 if (modalVideo) {
@@ -324,21 +319,23 @@ if (modalVideo) {
   modalVideo.addEventListener("loadeddata", () => setModalLoading(false));
   modalVideo.addEventListener("canplay", () => setModalLoading(false));
   modalVideo.addEventListener("playing", () => setModalLoading(false));
-  modalVideo.addEventListener("error", () => setModalLoading(false));
+  modalVideo.addEventListener("error", () => {
+    const v = VIDEOS[currentIdx];
+    if (v && !activeFallbackUsed && modalVideo.src.startsWith(VIDEO_CDN_BASE)) {
+      activeFallbackUsed = true;
+      modalVideo.src = v.src;
+      modalVideo.play().catch(() => {});
+      return;
+    }
+    setModalLoading(false);
+  });
 }
-
-function warmFromEvent(e) {
-  const trigger = e.target.closest("[data-open-video]");
-  if (trigger) prefetchVideoById(trigger.dataset.openVideo);
-}
-document.addEventListener("pointerenter", warmFromEvent, true);
-document.addEventListener("focusin", warmFromEvent, true);
-document.addEventListener("touchstart", warmFromEvent, { capture: true, passive: true });
 
 function openVideoById(id) {
   const idx = VIDEOS.findIndex((v) => v.id === id);
   if (idx === -1) return;
   currentIdx = idx;
+  activeFallbackUsed = false;
   const v = VIDEOS[idx];
 
   modalMediaWrap.classList.toggle("is-landscape", v.aspect === "landscape");
@@ -351,14 +348,12 @@ function openVideoById(id) {
   setModalLoading(true);
   modalVideo.poster = v.poster;
   modalVideo.preload = "auto";
-  modalVideo.src = v.src;
+  modalVideo.src = cdnVideo(v.src);
   videoModal.hidden = false;
   document.body.style.overflow = "hidden";
   modalVideo.play().catch(() => {
     // autoplay may be blocked if user preference denies sound; native controls remain ready
   });
-  // Warm adjacent reel lightly after opening so next/prev feels instant
-  prefetchVideoById(VIDEOS[(idx + 1) % VIDEOS.length].id);
 }
 
 function closeModals() {
