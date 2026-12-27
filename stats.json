@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T01:23:15+05:30",
+  "updatedAt": "2026-12-27T20:13:35+05:30",
   "updatedLabel": "Dec 27, 2026",
   "source": "Auto-synced via YouTube Data API v3",
   "ig": {
@@ -20,25 +20,25 @@
     "handle": "@capt.on.the.rockss",
     "channelId": "UC6cNTHRH5wwA-A5X3Krz23g",
     "startedDate": "2026-12-24",
-    "subscribers": 239,
-    "channelViews": 33723,
-    "videoCount": 4,
+    "subscribers": 318,
+    "channelViews": 40877,
+    "videoCount": 6,
     "videos": {
       "longform": {
         "id": "XIgjrTGL8TY",
-        "views": 2387
+        "views": 3692
       },
       "sergeant": {
         "id": "0da6mRc1hgo",
-        "views": 30558
+        "views": 32378
       },
       "4seniors": {
         "id": "m_coYFw_2Gk",
-        "views": 4652
+        "views": 5149
       },
       "biggestsin": {
         "id": "qyrCKrbGrEA",
-        "views": 225
+        "views": 368
       }
     }
   }
